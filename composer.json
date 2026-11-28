@@ -1,0 +1,16 @@
+{
+    "name": "geslava/modulo10",
+    "description": "Ejercicios del modulo 10 del diplomado",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Georgina Eslava Garcia",
+            "email": "geslava@acatlan.unam.mx"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "psy/psysh": "^0.12.24"
+    }
+}
