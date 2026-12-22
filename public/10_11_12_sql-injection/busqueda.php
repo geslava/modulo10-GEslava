@@ -7,17 +7,16 @@ $id_usuario = 1;
 
 $dsn = 'pgsql:host=postgres-18;port=5432;dbname=Notas';
 
-$pdo = new PDO($dsn, 'postgres', 'Password123.', [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-]);
+require_once __DIR__ . '/../../src/conexion_bd.php';
+$pdo = obtenerConexionBD();
+
 
 if (isset($_GET['q'])) {
     $q = $_GET['q'];
 
     try {
-      
-        $sql = "SELECT * FROM nota 
+
+        $sql = "SELECT * FROM nota
                 WHERE id_usuario =  :id_usuario
                 AND contenido LIKE  :contenido";
         echo $sql;
@@ -27,7 +26,7 @@ if (isset($_GET['q'])) {
             ':contenido' => "%".$q."%"
         ]);
 
-        $registros = $stmt->fetchall(PDO::FETCH_ASSOC);        
+        $registros = $stmt->fetchall(PDO::FETCH_ASSOC);
     } catch(PDOException $ex) {
         echo 'Error de conexión: ' . $ex->getMessage();
     }
@@ -55,7 +54,7 @@ if (isset($_GET['q'])) {
     <br>
     <?php if (isset($q)): ?>
         Buscado: <?php echo $q; ?>
-    <?php endif; ?>       
+    <?php endif; ?>
     <br>
     <?php if (isset($registros) && empty($registros)): ?>
         No hay resultados que coincidan con la palabra buscada
@@ -75,13 +74,13 @@ if (isset($_GET['q'])) {
                 <td><?php echo $r['contenido']; ?></td>
                 <td><?php echo $r['created_at'] ?></td>
                 <td><?php echo $r['updated_at']; ?></td>
-            </tr>    
+            </tr>
             <?php endforeach; ?>
         </table>
     <?php endif; ?>
-    <br>   
+    <br>
     <?php if (isset($q)): ?>
         <a href="./busqueda.php">[Reset]</a>
-    <?php endif; ?>       
+    <?php endif; ?>
 </body>
 </html>

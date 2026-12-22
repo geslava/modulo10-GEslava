@@ -8,9 +8,12 @@ services:
     networks:
       - mod10-net
     ports:
-      - "80:80"
+      - "127.0.0.1:8082:80"
     volumes:
       - ./:/var/www/html
+      - /home/geslava/modulo10-secrets/totp.key:/var/lib/modulo10-secrets/totp.key:ro
+    env_file:
+      - /home/geslava/modulo10-secrets/db.env
     environment:
       TZ: America/Mexico_City
 
@@ -26,7 +29,7 @@ services:
       - v-postgres-18:/var/lib/postgresql
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Password123.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       TZ: America/Mexico_City
 
   mailpit:

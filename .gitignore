@@ -1,2 +1,32 @@
-vendor/
+# Dependencias PHP
+/vendor/
+
+# Variables de entorno
 .env
+.env.*
+!.env.example
+
+# Claves y certificados privados
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Copias de seguridad
+*.bak
+*.bak2
+*.backup
+
+# Archivos temporales de pruebas TOTP
+/guardar_totp_v2.php
+/verificar_totp_bd.php
+
+# Archivos temporales con contraseñas
+borrame.php
+
+# Registros
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

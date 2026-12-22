@@ -26,6 +26,8 @@ $rfcValido = preg_match($patronRFC, $rfc);
     <?php if ($curpValida && $rfcValido) { ?>
 
         <h1>¡Registro exitoso!</h1>
+        <li><strong>CURP:</strong> <?= htmlspecialchars($curp) ?></li>
+        <li><strong>CURP:</strong> <?= htmlspecialchars($rfc) ?></li>
         <p>La CURP y el RFC tienen un formato válido.</p>
 
     <?php } else { ?>

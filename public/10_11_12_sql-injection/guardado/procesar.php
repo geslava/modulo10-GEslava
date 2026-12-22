@@ -39,13 +39,11 @@ if ($contenido !== $recibido) {
 $id_usuario = 1;
 $dsn = 'pgsql:host=postgres-18;port=5432;dbname=Notas';
 
-$pdo = new PDO($dsn, 'postgres', 'Password123.', [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-]);
+require_once __DIR__ . '/../../../src/conexion_bd.php';
+$pdo = obtenerConexionBD();
 
 try {
-    
+
     $sql = "INSERT INTO nota (id_usuario, contenido)
         VALUES (:id_usuario, :contenido)";
 
@@ -54,7 +52,7 @@ try {
     $stmt->execute([
         ':id_usuario' => $id_usuario,
         ':contenido'  => $contenido
-    ]);  
+    ]);
     echo $sql;
 } catch(PDOException $ex) {
     $_SESSION['error']  = 'Ocurrio un error al intentar guardar la nota: ' . $ex->getMessage();

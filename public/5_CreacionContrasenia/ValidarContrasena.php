@@ -30,12 +30,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "<p>La contraseña debe cumplir los siguientes requisitos:</p>";
 
         echo "<ul>";
-        echo "<li>Entre 8 y 24 caracteres.</li>";
         echo "<li>Al menos una letra minúscula.</li>";
         echo "<li>Al menos una letra mayúscula.</li>";
         echo "<li>Al menos un número.</li>";
         echo "<li>Al menos un carácter especial.</li>";
         echo "<li>No debe contener espacios ni saltos de línea.</li>";
+        echo "<li>Debe tener una longitud de entre 8 y 24 caracteres.</li>";
         echo "</ul>";
 
     }

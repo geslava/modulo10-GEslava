@@ -17,6 +17,6 @@ $nombre = $_SESSION['nombre'];
 </head>
 <body>
     <h1>Hola! <?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?></h1>
-    <p><a href="form.php">Regresar al formulario</a></p>
+    <p><a href="Hola.php">Regresar al formulario</a></p>
 </body>
 </html>

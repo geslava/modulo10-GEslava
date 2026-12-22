@@ -3,7 +3,7 @@ session_start();
 
 // Solo se acepta POST; cualquier otro acceso regresa al formulario
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: form.php');
+    header('Location: Hola.php');
     exit;
 }
 
@@ -15,7 +15,7 @@ $valido = $nombre !== '' && preg_match('/^\p{L}+(?: \p{L}+)*$/u', $nombre) === 1
 if (!$valido) {
     $_SESSION['error']  = 'El nombre no es válido.';
     $_SESSION['previo'] = $nombre;
-    header('Location: form.php');
+    header('Location: Hola.php');
     exit;
 }
 
