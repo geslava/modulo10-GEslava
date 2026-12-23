@@ -20,6 +20,56 @@ function verificarSesionActiva($rutaLogin = 'login-form.php')
         header('Location: ' . $rutaLogin);
         exit;
     }
+    //*************************/
+    // Verificar que la sesión no haya sido invalidada
+    if (!isset($_SESSION['session_version'])) {
+        $_SESSION = [];
+        session_destroy();
+
+        header('Location: ' . $rutaLogin);
+        exit;
+    }
+
+    require_once __DIR__ . '/../../src/conexion_bd.php';
+
+    try {
+
+        $pdo = obtenerConexionBD();
+
+        $stmt = $pdo->prepare(
+            "SELECT session_version
+            FROM usuario
+            WHERE id_usuario = :id_usuario"
+        );
+
+        $stmt->execute([
+            'id_usuario' => $_SESSION['id_usuario']
+        ]);
+
+        $version_actual = $stmt->fetchColumn();
+
+        if (
+            $version_actual === false ||
+            (int) $version_actual !==
+            (int) $_SESSION['session_version']
+        ) {
+
+            $_SESSION = [];
+            session_destroy();
+
+            header('Location: ' . $rutaLogin);
+            exit;
+        }
+
+    } catch (PDOException $e) {
+
+        error_log($e->getMessage());
+
+        http_response_code(503);
+        exit('No se pudo verificar la sesión.');
+    }
+
+    //*************************/
 
     # 2) Tiempo de inactividad permitido (en segundos)
     $tiempo_inactividad = (30 * 60);

@@ -68,8 +68,13 @@ if ($registro_usuario && password_verify(
 
     //Iniciar sesión normalmente
     session_regenerate_id(true);
-    $_SESSION['id_usuario'] = $registro_usuario['id_usuario'];
 
+    $_SESSION['id_usuario'] = $registro_usuario['id_usuario'];
+   
+    // Guardar la versión actual de la sesión
+    $_SESSION['session_version'] =
+    (int) $registro_usuario['session_version'];
+    
     header('Location: ./dashboard.php');
     exit;
 }
